@@ -1,0 +1,13 @@
+#!/bin/bash
+ip addr add 50.0.0.9/31 dev eth0
+ip addr add 50.0.0.5/31 dev eth1
+ip addr add 50.0.0.7/31 dev eth2
+ip addr add 193.201.28.1/23 dev eth3
+
+ip route add default via 193.201.29.254
+ip route add 50.0.0.0/31 via 50.0.0.8
+ip route add 50.0.0.2/31 via 50.0.0.8
+
+iptables -A FORWARD -s 10.0.0.0/8 -j DROP
+iptables -A FORWARD -s 172.16.0.0/12 -j DROP
+iptables -A FORWARD -s 192.168.0.0/16 -j DROP

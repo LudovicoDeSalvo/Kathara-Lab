@@ -1,0 +1,15 @@
+#!/bin/bash
+sysctl -w net.ipv4.ip_forward=1
+
+ip addr add 145.97.4.126/27 dev eth0
+ip addr add 192.168.1.1/24 dev eth1
+
+touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/isc-dhcp-server start
+
+ip route add default via 145.97.4.97
+
+iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j MASQUERADE
+
+iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -o eth1 -j DROP

@@ -1,0 +1,7 @@
+/etc/init.d/networking stop; /etc/init.d/networking start
+
+useradd -m -s /bin/bash ubuntu
+
+echo "ubuntu:password" | chpasswd
+
+/etc/init.d/ssh start

@@ -1,0 +1,8 @@
+#!/bin/bash
+ip addr add 100.0.0.4/31 dev eth0
+ip addr add 100.0.0.7/31 dev eth1
+ip addr add 100.0.0.10/31 dev eth2
+ip addr add 23.75.200.1/16 dev eth3
+
+/etc/init.d/quagga start
+ip route add 50.0.0.0/24 via 100.0.0.6

@@ -1,0 +1,16 @@
+/etc/init.d/networking stop; /etc/init.d/networking start
+
+mkdir -p /dev/net
+mknod /dev/net/tun c 10 200
+
+mkdir -p /etc/openvpn/ccd
+
+cp /shared/keys/ca.crt /etc/openvpn/
+cp /shared/keys/server.crt /etc/openvpn/
+cp /shared/keys/server.key /etc/openvpn/
+cp /shared/keys/dh.pem /etc/openvpn/
+chmod 600 /etc/openvpn/server.key
+
+ip addr add 192.168.88.100/24 dev eth0
+ip route add default via 192.168.88.1
+ip route add 10.10.0.0/24 via 192.168.88.100

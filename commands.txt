@@ -1,0 +1,7 @@
+# cleans openvpn process and starts the specific configuration for shh
+
+killall openvpn
+wait
+ssh -L 9999:151.0.45.1:7070 ubuntu@23.75.100.10 -N &
+sleep 2
+openvpn --config /root/openvpn/client_tunnel.conf

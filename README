@@ -1,0 +1,8 @@
+Every point of the homework is done and tested, although I encountered 2 strange behaviors:
+1. .startup files I could't figure out why but on my desktop machine they were not executed on start of kathara
+	(permission issue: they were passed to the cointainers without the execution permission). This is why
+	 i wrote the fix.sh script that does it manually from the WSL, and every time started the lab with
+	"kathara lstart && bash fix.sh"
+2. for starting openvpn the command "openvpn --config /<<path>>/file.conf" couldn't find the files, but if I
+	manually navigate to the directory and start the openvpn it worked (so first "cd <<path>>" and then
+	simply "openvpn --config/file.conf"

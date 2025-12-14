@@ -1,0 +1,9 @@
+/etc/init.d/networking stop; /etc/init.d/networking start
+
+mkdir -p /dev/net
+mknod /dev/net/tun c 10 200
+
+mkdir -p /root/openvpn
+cp /shared/keys/ca.crt /root/openvpn/
+cp /shared/keys/client2.crt /root/openvpn/
+cp /shared/keys/client2.key /root/openvpn/
